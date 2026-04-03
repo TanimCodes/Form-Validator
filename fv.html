@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compact Form Validator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-r from-purple-200 via-pink-200 to-yellow-200 flex items-center justify-center min-h-screen">
+
+    <div class="bg-white p-4 rounded-2xl shadow-xl w-72">
+        <h2 class="text-2xl font-bold mb-5 text-center text-gray-700">Form Validator</h2>
+
+        <form id="myForm" class="space-y-4">
+
+     
+            <div>
+                <label for="name" class="block font-medium text-gray-600 mb-1 text-sm">Name:</label>
+                <input type="text" id="name" placeholder="Enter your name"
+                    class="w-full p-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-400">
+                <span id="nameError" class="text-red-500 text-xs"></span>
+            </div>
+
+            <div>
+                <label for="email" class="block font-medium text-gray-600 mb-1 text-sm">Email:</label>
+                <input type="text" id="email" placeholder="Enter your email"
+                    class="w-full p-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-400">
+                <span id="emailError" class="text-red-500 text-xs"></span>
+            </div>
+
+          
+            <div>
+                <label for="age" class="block font-medium text-gray-600 mb-1 text-sm">Age:</label>
+                <input type="number" id="age" placeholder="Enter your age"
+                    class="w-full p-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-400">
+                <span id="ageError" class="text-red-500 text-xs"></span>
+            </div>
+
+            
+            <div class="flex items-center space-x-2">
+                <input type="checkbox" id="terms"
+                    class="h-4 w-4 text-purple-500 focus:ring-2 focus:ring-purple-400 rounded">
+                <label for="terms" class="font-medium text-gray-600 text-sm">I agree to terms</label>
+            </div>
+            <span id="termsError" class="text-red-500 text-xs"></span>
+
+        
+            <button type="submit"
+                class="w-full bg-purple-500 hover:bg-purple-600 text-white font-bold py-2 rounded-lg text-sm shadow transition duration-300">
+                Submit
+            </button>
+
+        </form>
+
+        <p id="successMessage" class="text-green-600 font-semibold mt-3 text-center text-sm"></p>
+    </div>
+
+    <script>
+        const form = document.getElementById('myForm');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            
+            document.getElementById('nameError').textContent = "";
+            document.getElementById('emailError').textContent = "";
+            document.getElementById('ageError').textContent = "";
+            document.getElementById('termsError').textContent = "";
+            document.getElementById('successMessage').textContent = "";
+
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const age = parseInt(document.getElementById('age').value);
+            const terms = document.getElementById('terms').checked;
+
+            let valid = true;
+
+            
+            if (name.length < 3) {
+                document.getElementById('nameError').textContent = "Name must be at least 3 letters!";
+                valid = false;
+            }
+
+           
+            if (!email.includes('@')) {
+                document.getElementById('emailError').textContent = "Email must contain @!";
+                valid = false;
+            }
+
+
+            if (isNaN(age) || age < 18 || age > 60) {
+                document.getElementById('ageError').textContent = "Age must be between 18 and 60!";
+                valid = false;
+            }
+
+           
+            if (!terms) {
+                document.getElementById('termsError').textContent = "You must agree to terms!";
+                valid = false;
+            }
+
+         
+            if (valid) {
+                document.getElementById('successMessage').textContent = "Form Submitted Successfully ";
+                form.reset();
+            }
+        });
+    </script>
+
+</body>
+
+</html>
